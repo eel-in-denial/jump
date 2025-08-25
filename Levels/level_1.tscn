@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://72i2sj7wxex7"]
+
+[ext_resource type="PackedScene" uid="uid://be17e6cp0ngk1" path="res://Other/player.tscn" id="1_n0qsc"]
+[ext_resource type="Texture2D" uid="uid://dpf4w2csqyju" path="res://Assets/place_holder.png" id="2_dilhk"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3mhv4"]
+texture = ExtResource("2_dilhk")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_n0qsc"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_3mhv4")
+
+[node name="Level 1" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_n0qsc")]
+position = Vector2(565, 405)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_set = SubResource("TileSet_n0qsc")
