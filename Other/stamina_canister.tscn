@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://cnwylfhk37hmf"]
+
+[ext_resource type="Script" uid="uid://bd7gjpfaqyq4w" path="res://Other/stamina_canister.gd" id="1_i5fvh"]
+[ext_resource type="Texture2D" uid="uid://kdsyj2678lv2" path="res://Assets/capsule.png" id="2_i5fvh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qt83e"]
+size = Vector2(44, 73)
+
+[node name="StaminaCanister" type="Area2D"]
+script = ExtResource("1_i5fvh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_i5fvh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_qt83e")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

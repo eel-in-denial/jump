@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://syvoqextloa"]
+
+[ext_resource type="Script" uid="uid://co7webnb8inf1" path="res://Other/bullet.gd" id="1_w7kte"]
+[ext_resource type="Texture2D" uid="uid://x67dtvcoijvm" path="res://Assets/bullet.png" id="2_kyxkv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ee3tk"]
+radius = 75.5048
+
+[node name="bullet" type="CollisionShape2D"]
+shape = SubResource("CircleShape2D_ee3tk")
+debug_color = Color(0.999448, 0, 0.112753, 0.42)
+script = ExtResource("1_w7kte")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_kyxkv")

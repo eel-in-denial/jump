@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dfq6xra1xoika"]
+
+[ext_resource type="Script" uid="uid://03yifvvw1ub2" path="res://Other/shooter.gd" id="1_2ub7g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5yfph"]
+size = Vector2(319, 194)
+
+[node name="shooter" type="CollisionShape2D"]
+shape = SubResource("RectangleShape2D_5yfph")
+debug_color = Color(0.999448, 0, 0.112753, 0.42)
+script = ExtResource("1_2ub7g")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

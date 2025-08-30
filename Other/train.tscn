@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://biclj2q2ju6gk"]
+
+[ext_resource type="Texture2D" uid="uid://dj5tkp3sdcdy2" path="res://Assets/train1.png" id="1_dibwx"]
+[ext_resource type="Script" uid="uid://bxss4vlg1laq7" path="res://Other/train.gd" id="1_okalg"]
+[ext_resource type="Texture2D" uid="uid://c2ci4xmd36fog" path="res://Assets/train2.png" id="2_35u6j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_35u6j"]
+size = Vector2(812, 279)
+
+[node name="Train" type="Area2D"]
+script = ExtResource("1_okalg")
+
+[node name="train1" type="Sprite2D" parent="."]
+position = Vector2(0, -14)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_dibwx")
+
+[node name="train2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-1, -57)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_35u6j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-64, -95.5)
+shape = SubResource("RectangleShape2D_35u6j")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,268 @@
+[gd_scene load_steps=27 format=3 uid="uid://bbjaby11kv0vu"]
+
+[ext_resource type="Script" uid="uid://d37sjbbto4a8k" path="res://Levels/level_2.gd" id="1_dgq3b"]
+[ext_resource type="PackedScene" uid="uid://bl1s7fbg352p7" path="res://Other/finish.tscn" id="2_arsda"]
+[ext_resource type="Texture2D" uid="uid://f2vk24eu12w" path="res://Assets/levels2.png" id="2_vltsr"]
+[ext_resource type="PackedScene" uid="uid://c6y3h2hvd35b8" path="res://Other/standable.tscn" id="3_arsda"]
+[ext_resource type="Texture2D" uid="uid://wg6w6eulu5dt" path="res://Assets/lava.png" id="5_1soli"]
+[ext_resource type="PackedScene" uid="uid://cnwylfhk37hmf" path="res://Other/stamina_canister.tscn" id="5_bcgyv"]
+[ext_resource type="PackedScene" uid="uid://dev3jyybgohlm" path="res://Other/instakill.tscn" id="6_fbld2"]
+[ext_resource type="Script" uid="uid://b4dlrceq6vrt7" path="res://Levels/rotator.gd" id="7_s275v"]
+[ext_resource type="PackedScene" uid="uid://dfq6xra1xoika" path="res://Other/shooter.tscn" id="7_vltsr"]
+[ext_resource type="PackedScene" uid="uid://502p15tsgxxm" path="res://Other/up_and_down.tscn" id="8_pml6m"]
+[ext_resource type="Texture2D" uid="uid://bg3r1qf44u1o5" path="res://Assets/spinny.png" id="8_qeqk5"]
+[ext_resource type="Texture2D" uid="uid://tsu1kf1hhifh" path="res://Assets/updown.png" id="10_1soli"]
+[ext_resource type="Texture2D" uid="uid://lhky0w4ayu20" path="res://Assets/light.png" id="13_4pbjs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dgq3b"]
+size = Vector2(392.125, 465.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bcgyv"]
+size = Vector2(1315, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fbld2"]
+size = Vector2(1435, 3276)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arsda"]
+size = Vector2(303.5, 940)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s275v"]
+size = Vector2(969.5, 27)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pml6m"]
+size = Vector2(254, 5056.38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vltsr"]
+size = Vector2(459, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rp5ft"]
+size = Vector2(42, 326.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4pbjs"]
+size = Vector2(43, 682)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lmqi1"]
+size = Vector2(51, 511)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fbld2"]
+radius = 67.2309
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qeqk5"]
+size = Vector2(32.2151, 203.536)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1soli"]
+size = Vector2(295, 37)
+
+[node name="Level 2" type="Node2D"]
+script = ExtResource("1_dgq3b")
+
+[node name="Levels2" type="Sprite2D" parent="."]
+position = Vector2(640, -1995)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_vltsr")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(634, 544)
+
+[node name="Finish" parent="." instance=ExtResource("2_arsda")]
+position = Vector2(1011, -4503)
+
+[node name="Standable" parent="." instance=ExtResource("3_arsda")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Standable"]
+position = Vector2(629, 574)
+shape = SubResource("RectangleShape2D_dgq3b")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Standable"]
+position = Vector2(1002, -4470)
+shape = SubResource("RectangleShape2D_dgq3b")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Standable"]
+position = Vector2(636, 307)
+shape = SubResource("RectangleShape2D_bcgyv")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Standable"]
+position = Vector2(637, -18)
+shape = SubResource("RectangleShape2D_bcgyv")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Standable"]
+position = Vector2(687.5, -2600)
+shape = SubResource("RectangleShape2D_fbld2")
+
+[node name="lava_fall" type="CollisionShape2D" parent="Standable"]
+position = Vector2(-186, -530)
+shape = SubResource("RectangleShape2D_arsda")
+
+[node name="Sprite2D" type="Sprite2D" parent="Standable/lava_fall"]
+position = Vector2(-800, 18)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_1soli")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Standable/lava_fall"]
+position = Vector2(-2042, 18)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_1soli")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Standable/lava_fall"]
+position = Vector2(798, 17)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_1soli")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Standable/lava_fall"]
+position = Vector2(2074, 17)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_1soli")
+
+[node name="StaminaCanister" parent="." instance=ExtResource("5_bcgyv")]
+position = Vector2(1201, -1656)
+
+[node name="instakill" parent="." instance=ExtResource("6_fbld2")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="instakill"]
+position = Vector2(403, -1220)
+shape = SubResource("RectangleShape2D_s275v")
+debug_color = Color(0.999448, 0, 0.112753, 0.42)
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="instakill"]
+position = Vector2(347, -2672)
+shape = SubResource("RectangleShape2D_s275v")
+debug_color = Color(0.999448, 0, 0.112753, 0.42)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="instakill"]
+position = Vector2(-87, -3743)
+shape = SubResource("RectangleShape2D_pml6m")
+debug_color = Color(0.999448, 0, 0.112753, 0.42)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="instakill"]
+position = Vector2(1383, -3669.81)
+shape = SubResource("RectangleShape2D_pml6m")
+debug_color = Color(0.999448, 0, 0.112753, 0.42)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="instakill"]
+position = Vector2(1089, -1547)
+shape = SubResource("RectangleShape2D_s275v")
+debug_color = Color(0.999448, 0, 0.112753, 0.42)
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="instakill"]
+position = Vector2(401, -1721)
+shape = SubResource("RectangleShape2D_vltsr")
+debug_color = Color(0.999448, 0, 0.112753, 0.42)
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="instakill"]
+position = Vector2(413, -1901)
+shape = SubResource("RectangleShape2D_rp5ft")
+debug_color = Color(0.999448, 0, 0.112753, 0.42)
+
+[node name="CollisionShape2D13" type="CollisionShape2D" parent="instakill"]
+position = Vector2(1131, -2399)
+shape = SubResource("RectangleShape2D_4pbjs")
+debug_color = Color(0.999448, 0, 0.112753, 0.42)
+
+[node name="rotator" type="CollisionShape2D" parent="instakill"]
+position = Vector2(724, -2379)
+shape = SubResource("RectangleShape2D_lmqi1")
+debug_color = Color(0.999448, 0, 0.112753, 0.42)
+script = ExtResource("7_s275v")
+
+[node name="Sprite2D" type="Sprite2D" parent="instakill/rotator"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_qeqk5")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="instakill"]
+position = Vector2(843, -1710.75)
+shape = SubResource("RectangleShape2D_rp5ft")
+debug_color = Color(0.999448, 0, 0.112753, 0.42)
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="instakill"]
+position = Vector2(709, -1959)
+shape = SubResource("CircleShape2D_fbld2")
+debug_color = Color(0.999448, 0, 0.112753, 0.42)
+
+[node name="up and down" parent="instakill" instance=ExtResource("8_pml6m")]
+position = Vector2(1083, -1930)
+
+[node name="Marker2D" type="Marker2D" parent="instakill/up and down"]
+position = Vector2(-160.473, 299.949)
+rotation = 0.523598
+
+[node name="Sprite2D" type="Sprite2D" parent="instakill/up and down"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_1soli")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="instakill"]
+position = Vector2(1064, -1979)
+rotation = 0.577423
+shape = SubResource("RectangleShape2D_qeqk5")
+debug_color = Color(0.999448, 0, 0.112753, 0.42)
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="instakill"]
+position = Vector2(1004.5, -2076.5)
+shape = SubResource("RectangleShape2D_1soli")
+debug_color = Color(0.999448, 0, 0.112753, 0.42)
+
+[node name="shooter" parent="instakill" instance=ExtResource("7_vltsr")]
+position = Vector2(88, -3066)
+random = true
+
+[node name="Marker2D" type="Marker2D" parent="instakill/shooter"]
+position = Vector2(1397, 0)
+
+[node name="shooter4" parent="instakill" instance=ExtResource("7_vltsr")]
+position = Vector2(637, -4014)
+rotation = 1.5708
+random = true
+
+[node name="Marker2D" type="Marker2D" parent="instakill/shooter4"]
+position = Vector2(1288, 35)
+
+[node name="shooter5" parent="instakill" instance=ExtResource("7_vltsr")]
+position = Vector2(637, -4014)
+rotation = 1.5708
+random = true
+
+[node name="Marker2D" type="Marker2D" parent="instakill/shooter5"]
+position = Vector2(-115.004, -1074)
+
+[node name="shooter6" parent="instakill" instance=ExtResource("7_vltsr")]
+position = Vector2(637, -4014)
+rotation = 1.5708
+random = true
+
+[node name="Marker2D" type="Marker2D" parent="instakill/shooter6"]
+position = Vector2(18.0001, 915)
+
+[node name="shooter2" parent="instakill" instance=ExtResource("7_vltsr")]
+position = Vector2(1264, -3678)
+random = true
+
+[node name="Marker2D" type="Marker2D" parent="instakill/shooter2"]
+position = Vector2(-1516, 15)
+
+[node name="shooter3" parent="instakill" instance=ExtResource("7_vltsr")]
+position = Vector2(58, -3327)
+rotation = -0.537938
+random = true
+
+[node name="Marker2D" type="Marker2D" parent="instakill/shooter3"]
+position = Vector2(1643.99, 0.37915)
+
+[node name="StaminaCanister2" parent="." instance=ExtResource("5_bcgyv")]
+position = Vector2(247, -1078)
+
+[node name="Light" type="Sprite2D" parent="."]
+modulate = Color(0.678431, 0.054902, 0, 0.321569)
+position = Vector2(194, 576)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("13_4pbjs")
+
+[node name="Light2" type="Sprite2D" parent="."]
+modulate = Color(0.721569, 0.054902, 0, 0.368627)
+position = Vector2(1018, 572)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("13_4pbjs")
+
+[node name="Light3" type="Sprite2D" parent="."]
+modulate = Color(0.717647, 0.054902, 0, 0.294118)
+position = Vector2(596, 193)
+scale = Vector2(0.800001, 0.4)
+texture = ExtResource("13_4pbjs")

@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://72i2sj7wxex7"]
+
+[ext_resource type="Script" uid="uid://bnqec0o7cuym1" path="res://Levels/map.gd" id="1_borke"]
+[ext_resource type="Texture2D" uid="uid://mkgvdfrb582q" path="res://Assets/exit.png" id="3_borke"]
+[ext_resource type="PackedScene" uid="uid://be17e6cp0ngk1" path="res://Other/player.tscn" id="3_vw7rh"]
+[ext_resource type="Texture2D" uid="uid://d6a1qjm3tynu" path="res://Assets/stamina bar.png" id="4_ggo44"]
+[ext_resource type="Texture2D" uid="uid://dgpo35mb8ik62" path="res://Assets/stamina.png" id="5_vw7rh"]
+[ext_resource type="AudioStream" uid="uid://cj40wjwyij6ce" path="res://Assets/roulette round 2.mp3" id="6_vw7rh"]
+
+[node name="Map" type="Node2D" groups=["main"]]
+script = ExtResource("1_borke")
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Player" parent="." node_paths=PackedStringArray("stamina_bar") instance=ExtResource("3_vw7rh")]
+position = Vector2(565, 405)
+stamina_bar = NodePath("../CanvasLayer/ProgressBar")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="exit" type="TextureButton" parent="CanvasLayer"]
+offset_left = 1161.0
+offset_top = 647.0
+offset_right = 2471.0
+offset_bottom = 1409.0
+scale = Vector2(0.08, 0.08)
+texture_normal = ExtResource("3_borke")
+
+[node name="ProgressBar" type="TextureProgressBar" parent="CanvasLayer"]
+offset_left = 31.0
+offset_top = 44.0
+offset_right = 131.0
+offset_bottom = 1324.0
+scale = Vector2(0.5, 0.5)
+value = 30.0
+fill_mode = 3
+texture_under = ExtResource("4_ggo44")
+texture_progress = ExtResource("5_vw7rh")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_vw7rh")
+autoplay = true
+playback_type = 1
+parameters/looping = true
+
+[connection signal="pressed" from="CanvasLayer/exit" to="." method="_on_exit_pressed"]

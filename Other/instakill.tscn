@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dev3jyybgohlm"]
+
+[ext_resource type="Script" uid="uid://do1oscyy3a567" path="res://Other/instakill.gd" id="1_qqlfo"]
+
+[node name="instakill" type="Area2D"]
+script = ExtResource("1_qqlfo")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

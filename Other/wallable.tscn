@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://04r6nkh22rqb"]
+
+[ext_resource type="Script" uid="uid://crhryswaf0tv6" path="res://Other/wallable.gd" id="1_qmcso"]
+
+[node name="wallable" type="Area2D"]
+script = ExtResource("1_qmcso")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

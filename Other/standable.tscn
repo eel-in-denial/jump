@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://c6y3h2hvd35b8"]
+
+[ext_resource type="Script" uid="uid://35lxcbrt768r" path="res://Other/standable.gd" id="1_hb14b"]
+
+[node name="Standable" type="Area2D" groups=["static"]]
+script = ExtResource("1_hb14b")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

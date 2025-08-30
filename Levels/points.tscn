@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://cap1dhbqynepd"]
+
+[ext_resource type="Script" uid="uid://bofln755ssc67" path="res://points.gd" id="1_716ai"]
+[ext_resource type="Texture2D" uid="uid://lhky0w4ayu20" path="res://Assets/light.png" id="2_ww8je"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c1e3x"]
+radius = 41.1825
+
+[node name="points" type="Area2D"]
+script = ExtResource("1_716ai")
+
+[node name="Light" type="Sprite2D" parent="."]
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("2_ww8je")
+
+[node name="Light2" type="Sprite2D" parent="."]
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("2_ww8je")
+
+[node name="Light3" type="Sprite2D" parent="."]
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("2_ww8je")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_c1e3x")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
